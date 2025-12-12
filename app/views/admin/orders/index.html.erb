@@ -1,0 +1,21 @@
+<h1>Адмін: Замовлення</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Клієнт</th>
+      <th>Телефон</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @orders.each do |order| %>
+      <tr>
+        <td><%= order.id %></td>
+        <td><%= order.name %></td>
+        <td><%= order.phone %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

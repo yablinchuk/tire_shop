@@ -1,0 +1,22 @@
+/* ===== Orders page (strong selectors) ===== */
+.order-page { display:flex; justify-content:center; padding:20px 0 60px; }
+.order-page .order-card { width:800px; background:#111827; border-radius:16px; padding:24px 28px 28px; box-shadow:0 0 20px rgba(0,0,0,.45); }
+
+.order-page .order-form { display:flex; flex-direction:column; gap:16px; }
+.order-page .order-row { display:flex; gap:16px; }
+.order-page .order-field { flex:1; display:flex; flex-direction:column; gap:6px; }
+
+.order-page .order-field label { font-size:14px; color:#e5e7eb; }
+.order-page .order-input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #1f2937; background:#020617; color:#f9fafb; font-size:14px; }
+.order-page .order-input:focus { outline:none; border-color:#f97316; box-shadow:0 0 0 1px #f97316; }
+
+.order-page .order-section-title { margin-top:4px; font-weight:600; color:#f9fafb; }
+.order-page .order-payment { display:flex; gap:24px; flex-wrap:wrap; }
+.order-page .order-radio { display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer; }
+
+.order-page .card-block { margin-top:8px; padding:14px 16px; border-radius:12px; background:rgba(15,23,42,.9); border:1px solid #1f2937; display:none; }
+.order-page .card-block.visible { display:block; }
+.order-page .card-hint { font-size:12px; color:#9ca3af; margin-top:6px; }
+
+.order-page .order-actions { margin-top:10px; display:flex; justify-content:flex-end; }
+.order-page .order-btn { padding:10px 20px; border-radius:999px; border:none; cursor:pointer; background:#f97316; color:#111827; font-weight:600; font-size:14px; }

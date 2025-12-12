@@ -1,0 +1,46 @@
+<div class="page-heading">
+  <h1><%= @product.name %></h1>
+  <%= link_to "← Повернутися до каталогу", products_path, class: "link-back" %>
+</div>
+
+<div class="product-page">
+  <div class="product-image-section">
+    <% if @product.image_url.present? %>
+      <%= image_tag @product.image_url, class: "product-img-big", alt: @product.name %>
+    <% else %>
+      <div class="product-img-big product-img-placeholder">
+        Немає зображення
+      </div>
+    <% end %>
+  </div>
+
+  <div class="product-info-section">
+    <p class="product-brand"><%= @product.brand %></p>
+
+    <dl class="product-specs">
+      <div>
+        <dt>Тип:</dt>
+        <dd><%= @product.product_type == "tire" ? "Шина" : "Диск" %></dd>
+      </div>
+      <div>
+        <dt>Діаметр:</dt>
+        <dd>R<%= @product.diameter %></dd>
+      </div>
+      <div>
+        <dt>Ціна:</dt>
+        <dd><span class="product-price-main"><%= @product.price %> грн</span></dd>
+      </div>
+    </dl>
+
+    <p class="product-description-full">
+      <%= @product.description.presence || "Опис товару буде додано пізніше." %>
+    </p>
+
+    <div class="product-page-actions">
+      <%= button_to "Додати в кошик",
+                    add_to_cart_path(@product),
+                    method: :post,
+                    class: "btn" %>
+    </div>
+  </div>
+</div>

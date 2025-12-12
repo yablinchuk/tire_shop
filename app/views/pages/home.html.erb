@@ -1,0 +1,45 @@
+<div class="home-main-card">
+  <div class="home-columns">
+
+    <!-- Ліва колонка: інформація про сайт -->
+    <section class="home-info">
+      <h1>TireShop</h1>
+      <p class="info-subtitle">Інтернет-магазин шин та дисків</p>
+
+      <p class="info-text">
+        TireShop - найпопулярніший магазин продажу преміальних шин та дисків в Україні
+      </p>
+
+      <ul class="info-list">
+        <p>Функціонал:</p>
+        <li>перегляд каталогу товарів;</li>
+        <li>додавання товарів у кошик;</li>
+        <li>оформлення замовлень;</li>
+        <li>панель адміністратора;</li>
+        <li>реєстрація та авторизація користувачів.</li>
+      </ul>
+
+      <p class="info-text">
+        Наша ціль: забезпечення водіїв преміальними шинами та дисками за доступною ціною.
+      </p>
+
+      <%= link_to "Переглянути каталог", products_path, class: "btn" %>
+    </section>
+
+    <!-- Права колонка: логотип + контакти -->
+    <aside class="home-side">
+      <div class="home-logo-img">
+        <%= image_tag "logo.png", class: "logo-png", alt: "TireShop logo" %>
+      </div>
+
+      <h2 class="home-side-title">TireShop</h2>
+
+      <div class="home-contact">
+        <p><strong>Адреса:</strong><br>м. Івано-Франківськ, Північний бульвар 7</p>
+        <p><strong>Телефон:</strong><br>+380974880587</p>
+        <p><strong>Email:</strong><br>tire_shop@gmail.com</p>
+      </div>
+    </aside>
+
+  </div>
+</div>

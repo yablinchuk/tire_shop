@@ -1,0 +1,32 @@
+<div class="auth-form">
+  <%= form_with model: [:admin, @product], local: true do |f| %>
+
+    <div class="form-group">
+      <%= f.label :name, "Назва" %>
+      <%= f.text_field :name, class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :category, "Тип (tire / disk)" %>
+      <%= f.select :category, [["tire","tire"], ["disk","disk"]], {}, class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :price, "Ціна" %>
+      <%= f.number_field :price, step: 0.01, class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :image_url, "Картинка (products/xxx.png)" %>
+      <%= f.text_field :image_url, class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description, "Опис" %>
+      <%= f.text_area :description, rows: 3, class: "form-input" %>
+    </div>
+
+    <%= f.submit(@product.new_record? ? "Додати" : "Зберегти зміни", class: "btn-primary") %>
+
+  <% end %>
+</div>

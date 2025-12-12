@@ -1,0 +1,31 @@
+<h1 class="page-title">Адмін: Товари</h1>
+
+<p style="margin: 14px 0;">
+  <%= link_to "Новий товар", new_admin_product_path, class: "btn-primary" %>
+</p>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Назва</th>
+      <th>Тип</th>
+      <th>Ціна</th>
+      <th style="width: 220px;"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @products.each do |p| %>
+      <tr>
+        <td><%= p.name %></td>
+        <td><%= p.product_type %></td>
+        <td><%= p.price %></td>
+        <td style="display:flex; gap:10px;">
+          <%= link_to "Редагувати", edit_admin_product_path(p), class: "btn-secondary" %>
+          <%= button_to "Видалити", admin_product_path(p), method: :delete,
+                data: { confirm: "Видалити товар?" }, class: "btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

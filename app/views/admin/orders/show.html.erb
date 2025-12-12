@@ -1,0 +1,23 @@
+<h1>Замовлення #<%= @order.id %></h1>
+
+<p><strong>Клієнт:</strong> <%= @order.name %></p>
+<p><strong>Телефон:</strong> <%= @order.phone %></p>
+<p><strong>Адреса:</strong> <%= @order.address %></p>
+<p><strong>Статус:</strong> <%= @order.status %></p>
+
+<h3>Товари</h3>
+<ul>
+  <% @order.order_items.each do |item| %>
+    <li>
+      <%= item.product.name %> — <%= item.quantity %> шт. × <%= item.price %> = <%= item.quantity * item.price %>
+    </li>
+  <% end %>
+</ul>
+
+<p><strong>Всього:</strong> <%= @order.total_price %></p>
+
+<h3>Змінити статус</h3>
+<%= form_with url: admin_order_path(@order), method: :patch, local: true do %>
+  <%= select_tag :status, options_for_select(Order::STATUSES, @order.status) %>
+  <%= submit_tag "Оновити" %>
+<% end %>

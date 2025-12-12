@@ -1,0 +1,83 @@
+<div class="page-container">
+  <h1 class="page-title">Каталог товарів</h1>
+
+  <div class="catalog-layout">
+    <!-- Ліва колонка: фільтри -->
+    <aside class="catalog-filters">
+      <h2 class="filters-title">Фільтри</h2>
+
+      <%= form_with url: products_path, method: :get, local: true do |f| %>
+        <div class="form-group">
+          <%= f.label :product_type, "Тип" %>
+          <%= f.select :product_type,
+                options_for_select([["Всі", ""],
+                                    ["Шини", "tire"],
+                                    ["Диски", "disk"]],
+                                   params[:product_type]),
+                {}, class: "form-control" %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :brand, "Бренд" %>
+          <%= f.text_field :brand, value: params[:brand], class: "form-control" %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :diameter, "Діаметр" %>
+          <%= f.number_field :diameter, value: params[:diameter], class: "form-control" %>
+        </div>
+
+        <div class="form-actions">
+          <%= f.submit "Застосувати фільтри", class: "btn" %>
+        </div>
+      <% end %>
+    </aside>
+
+    <!-- Права колонка: список товарів -->
+    <section class="catalog-results">
+      <% if @products.any? %>
+        <div class="products-container">
+          <% @products.each do |product| %>
+            <article class="product-card">
+              <% if product.image_url.present? %>
+                <div class="product-image-wrapper">
+                  <%= image_tag product.image_url,
+                                alt: product.name,
+                                class: "product-img" %>
+                </div>
+              <% end %>
+
+              <h3 class="product-title"><%= product.name %></h3>
+
+              <div class="product-meta">
+                <span class="product-brand"><%= product.brand %></span>
+                <span class="product-type">
+                  <% if product.product_type == "tire" %>
+                    Шина
+                  <% elsif product.product_type == "wheel" %>
+                    Диск
+                  <% else %>
+                    Товар
+                  <% end %>
+                  <% if product.diameter.present? %>
+                    • R<%= product.diameter %>
+                  <% end %>
+                </span>
+              </div>
+
+              <p class="product-price"><%= product.price %> грн</p>
+
+              <div class="product-actions">
+                <%= link_to "Переглянути", product_path(product), class: "btn-small" %>
+                <%# Якщо є шлях додавання в кошик, можна додати щось типу: %>
+                <%#= button_to "У кошик", add_to_cart_path(product), method: :post, class: "btn-small btn-secondary" %>
+              </div>
+            </article>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="no-products">За заданими фільтрами товари не знайдені.</p>
+      <% end %>
+    </section>
+  </div>
+</div>
